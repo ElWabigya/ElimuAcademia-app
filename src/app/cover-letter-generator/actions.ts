@@ -10,7 +10,12 @@ const letterSchema = z.object({
   companyName: z.string().min(2, "Please enter a valid company name."),
 });
 
-export async function createCoverLetter(formData: FormData) {
+type State = {
+  data?: { coverLetter: string };
+  error?: any;
+};
+
+export async function createCoverLetter(prevState: State, formData: FormData): Promise<State> {
   const rawFormData = {
     jobDescription: formData.get("jobDescription") as string,
     userSkills: formData.get("userSkills") as string,

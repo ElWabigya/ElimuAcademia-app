@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,21 +18,11 @@ type LetterState = {
 const initialState: LetterState = {};
 
 export function LetterForm() {
-  const [state, formAction] = useFormState(createCoverLetter, initialState);
-  const [loading, setLoading] = useState(false);
-
-  const handleFormAction = (formData: FormData) => {
-    setLoading(true);
-    formAction(formData);
-  };
-  
-  if (loading && (state.data || state.error)) {
-    setLoading(false);
-  }
+  const [state, formAction, isPending] = useActionState(createCoverLetter, initialState);
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <form action={handleFormAction}>
+      <form action={formAction}>
         <Card>
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Job & Skill Details</CardTitle>
@@ -64,8 +53,8 @@ export function LetterForm() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" disabled={loading} className="w-full">
-              {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            <Button type="submit" disabled={isPending} className="w-full">
+              {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Generate Cover Letter
             </Button>
           </CardFooter>
@@ -78,7 +67,7 @@ export function LetterForm() {
           <CardDescription>Your tailored cover letter will appear here.</CardDescription>
         </CardHeader>
         <CardContent className="flex-1">
-          {loading ? (
+          {isPending ? (
              <div className="flex items-center justify-center h-full">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
              </div>
