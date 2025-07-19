@@ -9,7 +9,12 @@ const mentorSchema = z.object({
   congoContext: z.string().optional(),
 });
 
-export async function getExplanation(formData: FormData) {
+type ExplanationState = {
+  data?: { explanation: string };
+  error?: any;
+};
+
+export async function getExplanation(prevState: ExplanationState, formData: FormData): Promise<ExplanationState> {
   const rawFormData = {
     topic: formData.get("topic") as string,
     studentContext: formData.get("studentContext") as string,
