@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { useFormState } from "react-dom";
+import { useActionState, useState, useRef, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -18,11 +17,18 @@ type FeedbackState = {
 const initialState: FeedbackState = {};
 
 export function CvForm() {
-  const [state, formAction] = useFormState(getCvFeedback, initialState);
-  const [loading, setLoading] = useState(false);
+  const [state, formAction, isPending] = useActionState(getCvFeedback, initialState);
   const [fileName, setFileName] = useState("");
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (state.error && formRef.current) {
+        formRef.current.reset();
+        setFileName("");
+    }
+  }, [state.error]);
+
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -41,7 +47,7 @@ export function CvForm() {
     }
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const fileInput = event.currentTarget.elements.namedItem("cv") as HTMLInputElement;
     const file = fileInput.files?.[0];
@@ -54,8 +60,6 @@ export function CvForm() {
       });
       return;
     }
-
-    setLoading(true);
 
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -70,17 +74,8 @@ export function CvForm() {
         title: "File Read Error",
         description: "Could not read the selected file.",
       });
-      setLoading(false);
     };
   };
-
-  if (loading && (state.data || state.error)) {
-    setLoading(false);
-    if(state.error) {
-        formRef.current?.reset();
-        setFileName("");
-    }
-  }
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
@@ -98,8 +93,8 @@ export function CvForm() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" disabled={loading} className="w-full">
-              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
+            <Button type="submit" disabled={isPending} className="w-full">
+              {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
               Analyze CV
             </Button>
           </CardFooter>
@@ -112,7 +107,7 @@ export function CvForm() {
           <CardDescription>Actionable feedback on your CV will appear here.</CardDescription>
         </CardHeader>
         <CardContent className="flex-1">
-          {loading ? (
+          {isPending ? (
              <div className="flex items-center justify-center h-full">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
              </div>
