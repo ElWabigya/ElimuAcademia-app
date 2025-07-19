@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { useFormState } from "react-dom";
+import { useActionState, useEffect, useState, useTransition } from "react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,22 +16,11 @@ type ExplanationState = {
 const initialState: ExplanationState = {};
 
 export function MentorForm() {
-  const [state, formAction] = useFormState(getExplanation, initialState);
-  const [loading, setLoading] = useState(false);
-
-  const handleFormAction = (formData: FormData) => {
-    setLoading(true);
-    formAction(formData);
-  };
-  
-  // This is a bit of a hack to reset loading state when the form action completes
-  if (loading && (state.data || state.error)) {
-    setLoading(false);
-  }
+  const [state, formAction, isPending] = useActionState(getExplanation, initialState);
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <form action={handleFormAction}>
+      <form action={formAction}>
         <Card>
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Ask the Mentor</CardTitle>
@@ -54,8 +42,8 @@ export function MentorForm() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" disabled={loading} className="w-full">
-              {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            <Button type="submit" disabled={isPending} className="w-full">
+              {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Get Explanation
             </Button>
           </CardFooter>
@@ -68,7 +56,7 @@ export function MentorForm() {
           <CardDescription>The AI Mentor's explanation will appear here.</CardDescription>
         </CardHeader>
         <CardContent className="flex-1">
-          {loading ? (
+          {isPending ? (
              <div className="flex items-center justify-center h-full">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
              </div>
