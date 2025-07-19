@@ -12,9 +12,14 @@ const signupSchema = z.object({
 
 type State = {
   error?: string;
+  success?: boolean;
 };
 
 export async function signup(prevState: State, formData: FormData): Promise<State> {
+  if (!auth) {
+    return { error: "Authentication service is not configured on the server." };
+  }
+
   const validation = signupSchema.safeParse(Object.fromEntries(formData));
 
   if (!validation.success) {
@@ -41,5 +46,5 @@ export async function signup(prevState: State, formData: FormData): Promise<Stat
 
   // On success, revalidate the path to the login page
   revalidatePath("/login");
-  return {};
+  return { success: true };
 }

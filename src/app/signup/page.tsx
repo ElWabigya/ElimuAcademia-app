@@ -1,22 +1,37 @@
 "use client";
 
 import Link from 'next/link';
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { signup } from './actions';
 import { Loader2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 type State = {
   error?: string;
+  success?: boolean;
 };
 
 const initialState: State = {};
 
 export default function SignupPage() {
   const [state, formAction, isPending] = useActionState(signup, initialState);
+  const router = useRouter();
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (state.success) {
+      toast({
+        title: "Account Created",
+        description: "Your account has been successfully created. Please log in.",
+      });
+      router.push('/login');
+    }
+  }, [state.success, router, toast]);
 
   return (
     <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center">

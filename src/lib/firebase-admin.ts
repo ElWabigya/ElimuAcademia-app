@@ -1,4 +1,5 @@
 import admin from 'firebase-admin';
+import type {Auth} from 'firebase-admin/auth';
 import { cookies } from 'next/headers';
 
 const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
@@ -17,10 +18,18 @@ if (!admin.apps.length) {
   }
 }
 
-export const auth = admin.auth();
+// Safely get the auth instance
+function getAuthInstance(): Auth | null {
+    if (admin.apps.length === 0) {
+        return null;
+    }
+    return admin.auth();
+}
+
+export const auth = getAuthInstance();
 
 export async function getAuthenticatedUser() {
-    if (!serviceAccount) {
+    if (!auth) {
       // If the admin SDK is not initialized, we cannot verify tokens.
       return null;
     }

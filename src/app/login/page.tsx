@@ -1,7 +1,8 @@
 "use client";
 
 import Link from 'next/link';
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -11,12 +12,21 @@ import { Loader2 } from 'lucide-react';
 
 type State = {
   error?: string;
+  success?: boolean;
 };
 
 const initialState: State = {};
 
 export default function LoginPage() {
   const [state, formAction, isPending] = useActionState(login, initialState);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (state.success) {
+      router.push('/');
+    }
+  }, [state.success, router]);
+
 
   return (
     <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center">

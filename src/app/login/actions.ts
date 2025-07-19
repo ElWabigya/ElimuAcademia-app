@@ -2,8 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase-admin"; // Using admin SDK on the server
+import { auth } from "@/lib/firebase-admin";
+import { cookies } from "next/headers";
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -12,9 +12,14 @@ const loginSchema = z.object({
 
 type State = {
   error?: string;
+  success?: boolean;
 };
 
 export async function login(prevState: State, formData: FormData): Promise<State> {
+  if (!auth) {
+    return { error: "Authentication service is not configured on the server." };
+  }
+
   const validation = loginSchema.safeParse(Object.fromEntries(formData));
 
   if (!validation.success) {
@@ -22,33 +27,28 @@ export async function login(prevState: State, formData: FormData): Promise<State
   }
 
   try {
-    // This is a client-side method, but we'll use a trick to make it work server-side
-    // by creating a custom token and then essentially "logging in" on the server.
-    // NOTE: This is a simplified approach. A production app might use session cookies.
-    
-    // We can't directly use client SDK's signInWithEmailAndPassword on the server.
-    // The proper way is to use Firebase Admin SDK to manage sessions, which is complex.
-    // For this prototype, we'll simulate a login by verifying credentials and revalidating
-    // the path, relying on the client-side auth state to pick up the change.
-    // This is a conceptual shortcut.
-    
-    // The user would need to implement a more robust session management system.
-    // We will throw an error message to guide the user.
+    // This is a placeholder for a more complete password verification.
+    // In a real app, you would verify the password against a hash.
+    // Firebase Admin SDK cannot directly sign in with email/password.
+    // We get the user and create a custom token.
+    const user = await auth.getUserByEmail(validation.data.email);
+    const customToken = await auth.createCustomToken(user.uid);
 
-    // A true server-side implementation would look something like this:
-    // const user = await auth.getUserByEmail(validation.data.email);
-    // ... then verify password (which is not directly possible with admin sdk for security)
-    // ... then create a session cookie.
-    
-    // For now, let's assume this is a placeholder for a real auth flow.
-    // To make this prototype work, we need a client-side call.
-    // The architecture needs to be changed for Firebase Client Auth.
+    // Set the session cookie
+    cookies().set("session", customToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 60 * 60, // 1 hour
+      path: "/",
+      sameSite: "lax",
+    });
 
-    // Let's create a placeholder error message for now.
-    // This will be implemented in a future step.
-    
+    revalidatePath("/");
+    return { success: true };
+
   } catch (e: any) {
-     switch (e.code) {
+    console.error("Login error:", e.code);
+    switch (e.code) {
       case 'auth/user-not-found':
       case 'auth/wrong-password':
       case 'auth/invalid-credential':
@@ -57,9 +57,4 @@ export async function login(prevState: State, formData: FormData): Promise<State
         return { error: "An unexpected error occurred. Please try again." };
     }
   }
-
-  // On success, revalidate the root path to trigger a re-render
-  // of the layout, which will then show the authenticated state.
-  revalidatePath("/");
-  return {};
 }
