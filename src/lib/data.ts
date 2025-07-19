@@ -12,6 +12,7 @@ export type LibraryResource = {
   title: string;
   description: string;
   category: string;
+  link?: string;
 };
 
 export type UserProfile = {
@@ -75,7 +76,7 @@ export const jobs: Job[] = [
     description: "Seeking an HR officer to manage recruitment, employee relations, and compliance for our mining operations.",
     skills: ["HR", "Recruitment", "Labor Law", "Administration"],
   },
-  {
+    {
     id: "7",
     title: "Project Manager (NGO)",
     company: "Uvira Development Initiative",
@@ -107,60 +108,70 @@ export const libraryResources: LibraryResource[] = [
     title: "Basics of Entrepreneurship",
     description: "A comprehensive guide on starting and running a small business in the Congolese economic landscape.",
     category: "Business",
+    link: "https://doaj.org/subject/a905a5453e2f41b2a9844872c9103e5c",
   },
   {
     id: "lib2",
     title: "Advanced French Grammar",
     description: "Perfect your French with this guide covering complex grammar rules and professional writing.",
     category: "Language",
+    link: "https://savoirs.rfi.fr/fr/apprendre-enseigner",
   },
   {
     id: "lib3",
     title: "Introduction to Python Programming",
     description: "A beginner-friendly resource to start your journey in programming with Python.",
     category: "Technology",
+    link: "https://github.com/EbookFoundation/free-programming-books",
   },
   {
     id: "lib4",
     title: "CV Writing and Interview Skills",
     description: "Tips and tricks to create a winning CV and excel in job interviews.",
     category: "Career",
+    link: "https://www.coursera.org/courses?query=free",
   },
   {
     id: "sci1",
     title: "Flora of the Congo Basin",
     description: "An introduction to the diverse plant life in the Congo rainforest, including common and rare species.",
     category: "Biology",
+    link: "https://www.ncbi.nlm.nih.gov/pmc/",
   },
   {
     id: "sci2",
     title: "Congolese Geology and Mining",
     description: "Explore the geological makeup of the DRC and the science behind its vast mineral resources.",
     category: "Geology",
+    link: "https://doaj.org/subject/e09e14a51f8a4313936c6411516b3f79",
   },
   {
     id: "sci3",
     title: "Public Health in Central Africa",
     description: "A study on common health challenges and preventive medicine practices relevant to the region.",
     category: "Health",
+    link: "https://www.who.int/hype/en/",
   },
   {
     id: "sci4",
     title: "Fundamentals of Tropical Agriculture",
     description: "A guide to sustainable farming practices for key Congolese crops like cassava, maize, and plantains.",
     category: "Agriculture",
+    link: "https://www.fao.org/publications/en/",
   },
   {
     id: "sci5",
     title: "The Congo River Ecosystem",
     description: "Learn about the hydrology, aquatic life, and environmental importance of the Congo River.",
     category: "Ecology",
+    link: "https://doaj.org/subject/b454942858a74e26935b6028a3f81156",
   },
   {
     id: "sci6",
     title: "Introduction to Renewable Energy",
     description: "Discover the potential for solar, hydro, and biomass energy in the DRC.",
     category: "Physics",
+    link: "https://arxiv.org/corr/physics/9711",
   },
 ];
 
