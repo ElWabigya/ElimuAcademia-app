@@ -59,6 +59,46 @@ export const jobs: Job[] = [
     description: "A reputable financial institution is seeking a detail-oriented accountant to manage financial records and reports.",
     skills: ["Accounting", "Excel", "Financial Reporting", "Taxation"],
   },
+  {
+    id: "5",
+    title: "Logistics Coordinator",
+    company: "Kivu Logistique",
+    location: "Bukavu",
+    description: "Manage and coordinate the supply chain, including transportation and warehousing, for a growing logistics company.",
+    skills: ["Logistics", "Supply Chain", "MS Office", "Communication"],
+  },
+  {
+    id: "6",
+    title: "Human Resources Officer",
+    company: "Coopérative Minière de Kolwezi",
+    location: "Kolwezi",
+    description: "Seeking an HR officer to manage recruitment, employee relations, and compliance for our mining operations.",
+    skills: ["HR", "Recruitment", "Labor Law", "Administration"],
+  },
+  {
+    id: "7",
+    title: "Project Manager (NGO)",
+    company: "Uvira Development Initiative",
+    location: "Uvira",
+    description: "Lead community development projects focusing on education and health initiatives in the South Kivu province.",
+    skills: ["Project Management", "NGO", "Grant Writing", "Monitoring & Evaluation"],
+  },
+  {
+    id: "8",
+    title: "IT Support Technician",
+    company: "Université de Kisangani",
+    location: "Kisangani",
+    description: "Provide technical support for staff and students, maintaining computer systems and networks across the campus.",
+    skills: ["IT Support", "Networking", "Hardware", "Troubleshooting"],
+  },
+  {
+    id: "9",
+    title: "Field Officer",
+    company: "Action Contre la Faim",
+    location: "Beni",
+    description: "Implement and monitor humanitarian aid programs in the Beni territory, working closely with local communities.",
+    skills: ["Humanitarian Aid", "Field Work", "Community Mobilization", "Reporting"],
+  },
 ];
 
 export const libraryResources: LibraryResource[] = [
