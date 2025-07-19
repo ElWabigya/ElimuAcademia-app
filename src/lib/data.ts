@@ -115,7 +115,7 @@ export const libraryResources: LibraryResource[] = [
     category: "Language",
   },
   {
-id: "lib3",
+    id: "lib3",
     title: "Introduction to Python Programming",
     description: "A beginner-friendly resource to start your journey in programming with Python.",
     category: "Technology",
@@ -125,6 +125,42 @@ id: "lib3",
     title: "CV Writing and Interview Skills",
     description: "Tips and tricks to create a winning CV and excel in job interviews.",
     category: "Career",
+  },
+  {
+    id: "sci1",
+    title: "Flora of the Congo Basin",
+    description: "An introduction to the diverse plant life in the Congo rainforest, including common and rare species.",
+    category: "Biology",
+  },
+  {
+    id: "sci2",
+    title: "Congolese Geology and Mining",
+    description: "Explore the geological makeup of the DRC and the science behind its vast mineral resources.",
+    category: "Geology",
+  },
+  {
+    id: "sci3",
+    title: "Public Health in Central Africa",
+    description: "A study on common health challenges and preventive medicine practices relevant to the region.",
+    category: "Health",
+  },
+  {
+    id: "sci4",
+    title: "Fundamentals of Tropical Agriculture",
+    description: "A guide to sustainable farming practices for key Congolese crops like cassava, maize, and plantains.",
+    category: "Agriculture",
+  },
+  {
+    id: "sci5",
+    title: "The Congo River Ecosystem",
+    description: "Learn about the hydrology, aquatic life, and environmental importance of the Congo River.",
+    category: "Ecology",
+  },
+  {
+    id: "sci6",
+    title: "Introduction to Renewable Energy",
+    description: "Discover the potential for solar, hydro, and biomass energy in the DRC.",
+    category: "Physics",
   },
 ];
 
