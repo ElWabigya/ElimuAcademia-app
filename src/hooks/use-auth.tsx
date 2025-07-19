@@ -5,6 +5,7 @@ import { onIdTokenChanged, User, signInWithCustomToken, signOut } from 'firebase
 import { auth as clientAuth } from '@/lib/firebase';
 import { Loader2 } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
+import { AppLayout } from '@/app/app-layout';
 
 interface AuthContextType {
   user: User | null;
@@ -27,6 +28,12 @@ export const AuthProvider = ({
   const pathname = usePathname();
 
   useEffect(() => {
+    // If firebase is not configured, we can't do anything.
+    if (!clientAuth) {
+      setLoading(false);
+      return;
+    }
+    
     if (session && !user) {
       signInWithCustomToken(clientAuth, session).catch(error => {
         console.error("Error signing in with custom token:", error);
@@ -37,6 +44,16 @@ export const AuthProvider = ({
   }, [session, user]);
 
   useEffect(() => {
+     // If firebase is not configured, we can't do anything.
+    if (!clientAuth) {
+        // If we are not on an auth page, redirect to login
+        if (pathname !== '/login' && pathname !== '/signup') {
+            router.replace('/login');
+        }
+        setLoading(false);
+        return;
+    }
+
     const unsubscribe = onIdTokenChanged(clientAuth, async (newUser) => {
       setUser(newUser);
       setLoading(false);
@@ -63,8 +80,9 @@ export const AuthProvider = ({
   }, [pathname, router]);
 
   const logout = async () => {
+    if (!clientAuth) return;
     await signOut(clientAuth);
-    setUser(null); // Explicitly set user to null
+    setUser(null);
     router.push('/login');
   };
   
@@ -76,9 +94,35 @@ export const AuthProvider = ({
     );
   }
 
+  const isAuthPage = pathname === '/login' || pathname === '/signup';
+
+  if (!user && !isAuthPage) {
+    // Show a loader while redirecting
+    return (
+       <div className="flex h-screen w-full items-center justify-center">
+            <Loader2 className="h-8 w-8 animate-spin" />
+        </div>
+    );
+  }
+  
+  // If firebase is not configured, show auth pages or a message
+  if (!clientAuth) {
+    if (isAuthPage) {
+        return <>{children}</>;
+    }
+    return (
+        <div className="flex h-screen w-full items-center justify-center text-center p-4">
+           <div>
+             <h2 className="text-2xl font-bold mb-2">Firebase Not Configured</h2>
+             <p className="text-muted-foreground">Please add your Firebase client-side configuration to your environment variables to enable authentication.</p>
+           </div>
+        </div>
+    )
+  }
+
   return (
     <AuthContext.Provider value={{ user, loading, logout }}>
-      {children}
+      {user ? <AppLayout>{children}</AppLayout> : children}
     </AuthContext.Provider>
   );
 };

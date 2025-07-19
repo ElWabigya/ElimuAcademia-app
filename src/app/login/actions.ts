@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { auth } from "@/lib/firebase-admin";
 import { cookies } from "next/headers";
+import { getApp } from "firebase/app";
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -32,6 +33,9 @@ export async function login(prevState: State, formData: FormData): Promise<State
     // Firebase Admin SDK cannot directly sign in with email/password.
     // We get the user and create a custom token.
     const user = await auth.getUserByEmail(validation.data.email);
+
+    // This part is tricky. Server actions can't sign in users on the client.
+    // So we create a custom token that the client can use to sign in.
     const customToken = await auth.createCustomToken(user.uid);
 
     // Set the session cookie
@@ -42,7 +46,7 @@ export async function login(prevState: State, formData: FormData): Promise<State
       path: "/",
       sameSite: "lax",
     });
-
+    
     revalidatePath("/");
     return { success: true };
 
