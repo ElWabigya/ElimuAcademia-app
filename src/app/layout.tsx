@@ -31,40 +31,35 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
       </head>
       <body className={cn('font-body antialiased', 'min-h-screen bg-background')}>
-        <SidebarProvider>
-          <Sidebar>
-            <div className="flex h-full flex-col">
-              <div className="flex h-16 items-center justify-center border-b border-sidebar-border p-4">
-                <Logo />
+        {isAuthenticated ? (
+          <SidebarProvider>
+            <Sidebar>
+              <div className="flex h-full flex-col">
+                <div className="flex h-16 items-center justify-center border-b border-sidebar-border p-4">
+                  <Logo />
+                </div>
+                <MainNav />
               </div>
-              <MainNav />
-            </div>
-          </Sidebar>
-          <SidebarInset>
-            <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background px-4 sm:px-6">
-              <div className="flex items-center gap-2">
-                <SidebarTrigger className="md:hidden" />
-                <h1 className="text-xl font-semibold font-headline">ElimuKwetu Hub</h1>
-              </div>
-              {isAuthenticated ? (
+            </Sidebar>
+            <SidebarInset>
+              <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background px-4 sm:px-6">
+                <div className="flex items-center gap-2">
+                  <SidebarTrigger className="md:hidden" />
+                  <h1 className="text-xl font-semibold font-headline">ElimuKwetu Hub</h1>
+                </div>
                 <Button variant="ghost" size="icon" asChild>
                   <Link href="/profile">
                     <User className="h-5 w-5" />
                     <span className="sr-only">User Profile</span>
                   </Link>
                 </Button>
-              ) : (
-                 <Button asChild>
-                  <Link href="/login">
-                    <LogIn className="mr-2 h-4 w-4" />
-                    Login
-                  </Link>
-                </Button>
-              )}
-            </header>
-            <main className="flex-1 p-4 sm:p-6">{children}</main>
-          </SidebarInset>
-        </SidebarProvider>
+              </header>
+              <main className="flex-1 p-4 sm:p-6">{children}</main>
+            </SidebarInset>
+          </SidebarProvider>
+        ) : (
+          <>{children}</>
+        )}
         <Toaster />
       </body>
     </html>
