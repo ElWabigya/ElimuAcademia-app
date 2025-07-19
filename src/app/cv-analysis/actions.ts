@@ -7,12 +7,25 @@ const cvSchema = z.object({
   cvDataUri: z.string().startsWith("data:application/pdf;base64,", "Only PDF files are accepted."),
 });
 
-export async function getCvFeedback(formData: FormData) {
-  const rawFormData = {
-    cvDataUri: formData.get("cvDataUri") as string,
-  };
+type State = {
+  data?: { feedback: string };
+  error?: { _form?: string[] };
+};
 
-  const validation = cvSchema.safeParse(rawFormData);
+export async function getCvFeedback(prevState: State, formData: FormData): Promise<State> {
+  const file = formData.get("cv") as File;
+  if (!file || file.size === 0) {
+    return { error: { _form: ["Please select a CV to upload."] } };
+  }
+  if (file.type !== "application/pdf") {
+    return { error: { _form: ["Only PDF files are accepted."] } };
+  }
+
+  // Convert file to data URI
+  const buffer = await file.arrayBuffer();
+  const cvDataUri = `data:application/pdf;base64,${Buffer.from(buffer).toString('base64')}`;
+  
+  const validation = cvSchema.safeParse({ cvDataUri });
 
   if (!validation.success) {
     const fieldErrors = validation.error.flatten().fieldErrors;

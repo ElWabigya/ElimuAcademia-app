@@ -19,67 +19,28 @@ const initialState: FeedbackState = {};
 export function CvForm() {
   const [state, formAction, isPending] = useActionState(getCvFeedback, initialState);
   const [fileName, setFileName] = useState("");
-  const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (state.error && formRef.current) {
-        formRef.current.reset();
+    if (state.error?._form || state.data) {
+        formRef.current?.reset();
         setFileName("");
     }
-  }, [state.error]);
+  }, [state]);
 
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      if (file.type !== "application/pdf") {
-        toast({
-            variant: "destructive",
-            title: "Invalid File Type",
-            description: "Please upload a PDF file.",
-        });
-        setFileName("");
-        e.target.value = "";
-        return;
-      }
       setFileName(file.name);
+    } else {
+      setFileName("");
     }
-  };
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const fileInput = event.currentTarget.elements.namedItem("cv") as HTMLInputElement;
-    const file = fileInput.files?.[0];
-
-    if (!file) {
-      toast({
-        variant: "destructive",
-        title: "No file selected",
-        description: "Please select a CV to upload.",
-      });
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      const formData = new FormData();
-      formData.append("cvDataUri", reader.result as string);
-      formAction(formData);
-    };
-    reader.onerror = () => {
-      toast({
-        variant: "destructive",
-        title: "File Read Error",
-        description: "Could not read the selected file.",
-      });
-    };
   };
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <form ref={formRef} onSubmit={handleSubmit}>
+      <form ref={formRef} action={formAction}>
         <Card>
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Upload Your CV</CardTitle>
