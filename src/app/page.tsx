@@ -1,7 +1,13 @@
-import LoginPage from "./login/page";
+import { redirect } from 'next/navigation';
+import { getAuthenticatedUser } from '@/lib/firebase-admin';
+import DashboardPage from './dashboard/page';
 
-export default function Home() {
-  // For now, we'll just show the login page as the root.
-  // Later, this could redirect to /dashboard if logged in.
-  return <LoginPage />;
+export default async function Home() {
+  const user = await getAuthenticatedUser();
+
+  if (!user) {
+    redirect('/login');
+  }
+
+  return <DashboardPage />;
 }
