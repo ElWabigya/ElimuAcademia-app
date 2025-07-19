@@ -6,14 +6,24 @@ const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
   : undefined;
 
 if (!admin.apps.length) {
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
-  });
+  if (serviceAccount) {
+    admin.initializeApp({
+      credential: admin.credential.cert(serviceAccount),
+    });
+  } else {
+    // In a production environment, you would want to ensure that the service account
+    // is always available. For this prototype, we'll log a warning.
+    console.warn("Firebase Admin SDK not initialized. Service account credentials not found.");
+  }
 }
 
 export const auth = admin.auth();
 
 export async function getAuthenticatedUser() {
+    if (!serviceAccount) {
+      // If the admin SDK is not initialized, we cannot verify tokens.
+      return null;
+    }
     const session = cookies().get('session')?.value;
 
     if (!session) {
