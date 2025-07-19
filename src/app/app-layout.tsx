@@ -4,18 +4,11 @@ import { SidebarProvider, Sidebar, SidebarTrigger, SidebarInset } from '@/compon
 import { MainNav } from '@/components/main-nav';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
-import { LogOut, User } from 'lucide-react';
+import { LogIn, User } from 'lucide-react';
 import Link from 'next/link';
-import { useAuth } from '@/hooks/use-auth';
 import React from 'react';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
-  const { user, logout } = useAuth();
-  const isAuthenticated = !!user;
-
-  if (!isAuthenticated) {
-    return <>{children}</>;
-  }
 
   return (
     <SidebarProvider>
@@ -26,10 +19,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
           <MainNav />
           <div className="mt-auto p-2">
-            <Button variant="ghost" className="w-full justify-start" onClick={logout}>
-              <LogOut className="mr-2 h-4 w-4" />
-              Sign Out
-            </Button>
+             {/* This can be re-enabled later if auth is added back */}
           </div>
         </div>
       </Sidebar>
@@ -39,12 +29,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <SidebarTrigger className="md:hidden" />
             <h1 className="text-xl font-semibold font-headline">ElimuKwetu Hub</h1>
           </div>
-          <Button variant="ghost" size="icon" asChild>
-            <Link href="/profile">
-              <User className="h-5 w-5" />
-              <span className="sr-only">User Profile</span>
-            </Link>
-          </Button>
+           {/* This can be re-enabled later if auth is added back */}
         </header>
         <main className="flex-1 p-4 sm:p-6">{children}</main>
       </SidebarInset>

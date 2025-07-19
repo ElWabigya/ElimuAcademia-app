@@ -29,7 +29,7 @@ export function MainNav() {
           <SidebarMenuItem key={link.href}>
             <SidebarMenuButton
               asChild
-              isActive={pathname === link.href}
+              isActive={pathname.startsWith(link.href) && (link.href !== "/" || pathname === "/")}
               tooltip={{
                 children: link.label,
                 className: "bg-primary text-primary-foreground",
