@@ -6,7 +6,7 @@ import { MainNav } from '@/components/main-nav';
 import { Toaster } from '@/components/ui/toaster';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
-import { User } from 'lucide-react';
+import { LogIn, User } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -19,6 +19,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // This will be replaced by actual auth state
+  const isAuthenticated = false;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -43,12 +46,21 @@ export default function RootLayout({
                 <SidebarTrigger className="md:hidden" />
                 <h1 className="text-xl font-semibold font-headline">ElimuKwetu Hub</h1>
               </div>
-              <Button variant="ghost" size="icon" asChild>
-                <Link href="/profile">
-                  <User className="h-5 w-5" />
-                  <span className="sr-only">User Profile</span>
-                </Link>
-              </Button>
+              {isAuthenticated ? (
+                <Button variant="ghost" size="icon" asChild>
+                  <Link href="/profile">
+                    <User className="h-5 w-5" />
+                    <span className="sr-only">User Profile</span>
+                  </Link>
+                </Button>
+              ) : (
+                 <Button asChild>
+                  <Link href="/login">
+                    <LogIn className="mr-2 h-4 w-4" />
+                    Login
+                  </Link>
+                </Button>
+              )}
             </header>
             <main className="flex-1 p-4 sm:p-6">{children}</main>
           </SidebarInset>
