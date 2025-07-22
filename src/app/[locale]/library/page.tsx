@@ -9,12 +9,13 @@ import { useTranslations } from 'next-intl';
 export default function LibraryPage() {
   const t = useTranslations('Library');
   const tResources = useTranslations('Library.resources');
+  const tCategories = useTranslations('Library.categories');
 
   const translatedResources = libraryResources.map(resource => ({
     ...resource,
     title: tResources(`${resource.id}.title`),
     description: tResources(`${resource.id}.description`),
-    category: tResources(`categories.${resource.category.toLowerCase()}`),
+    category: tCategories(resource.category.toLowerCase()),
   }));
 
   return (
