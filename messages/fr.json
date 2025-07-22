@@ -1,7 +1,7 @@
 
 {
   "AppLayout": {
-    "title": "ElimuKwetu Hub"
+    "title": "ElimuAcademia"
   },
   "MainNav": {
     "dashboard": "Tableau de bord",
@@ -19,7 +19,7 @@
   },
   "Dashboard": {
     "title": "Tableau de bord",
-    "description": "Bienvenue sur ElimuKwetu Hub. Voici vos outils.",
+    "description": "Bienvenue sur ElimuAcademia. Voici vos outils.",
     "features": {
       "aiMentor": {
         "title": "Mentor IA",

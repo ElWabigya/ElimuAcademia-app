@@ -4,9 +4,9 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 
-const APP_NAME = "ElimuKwetu Hub";
-const APP_DEFAULT_TITLE = "ElimuKwetu Hub";
-const APP_TITLE_TEMPLATE = "%s - ElimuKwetu Hub";
+const APP_NAME = "ElimuAcademia";
+const APP_DEFAULT_TITLE = "ElimuAcademia";
+const APP_TITLE_TEMPLATE = "%s - ElimuAcademia";
 const APP_DESCRIPTION = "Personalized education and career support for Congo.";
 
 export const metadata: Metadata = {
@@ -34,13 +34,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({
   children,
-  params: { locale },
 }: Readonly<{
   children: React.ReactNode;
-  params: { locale: string };
 }>) {
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://gstatic.com" crossOrigin="anonymous" />

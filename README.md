@@ -1,6 +1,6 @@
-# ElimuKwetu Hub
+# ElimuAcademia
 
-Welcome to ElimuKwetu Hub, a Progressive Web App (PWA) designed to provide personalized education and career support tailored for the Congolese context.
+Welcome to ElimuAcademia, a Progressive Web App (PWA) designed to provide personalized education and career support tailored for the Congolese context.
 
 ## 🚀 Features
 
