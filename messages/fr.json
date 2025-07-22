@@ -9,7 +9,8 @@
     "cvAnalysis": "Analyse de CV",
     "coverLetterGen": "Gén. Lettre Motiv.",
     "jobListings": "Offres d'emploi",
-    "library": "Bibliothèque"
+    "library": "Bibliothèque",
+    "about": "À propos"
   },
   "ThemeToggle": {
     "toggleTheme": "Changer de thème",
@@ -201,5 +202,12 @@
         "description": "Découvrez le potentiel de l'énergie solaire, hydraulique et de la biomasse en RDC."
       }
     }
+  },
+  "About": {
+    "title": "À propos d'ElimuAcademia",
+    "description": "Notre Mission : Outiller les étudiants et professionnels congolais avec des outils IA sur mesure pour l'éducation et la croissance professionnelle.",
+    "p1": "ElimuAcademia est une Progressive Web App (PWA) conçue pour fournir un soutien éducatif et professionnel personnalisé, spécifiquement adapté au contexte congolais. Notre plateforme offre une suite d'outils puissants, basés sur l'IA, pour aider les utilisateurs à surmonter les défis locaux et à saisir les opportunités.",
+    "p2": "D'un mentor IA qui utilise des exemples culturellement pertinents à un analyseur de CV qui comprend le marché du travail local, chaque fonctionnalité est conçue pour être pratique et efficace. Que vous soyez un étudiant préparant des examens, un diplômé à la recherche de votre premier emploi ou un professionnel cherchant à faire avancer votre carrière, ElimuAcademia est votre partenaire dévoué pour la réussite.",
+    "featuresTitle": "Nos fonctionnalités principales"
   }
 }

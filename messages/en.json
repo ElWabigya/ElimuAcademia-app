@@ -9,7 +9,8 @@
     "cvAnalysis": "CV Analysis",
     "coverLetterGen": "Cover Letter Gen",
     "jobListings": "Job Listings",
-    "library": "Library"
+    "library": "Library",
+    "about": "About"
   },
   "ThemeToggle": {
     "toggleTheme": "Toggle theme",
@@ -201,5 +202,12 @@
         "description": "Discover the potential for solar, hydro, and biomass energy in the DRC."
       }
     }
+  },
+  "About": {
+    "title": "About ElimuAcademia",
+    "description": "Our Mission: Empowering Congolese students and professionals with tailored AI-driven tools for education and career growth.",
+    "p1": "ElimuAcademia is a Progressive Web App (PWA) designed to provide personalized education and career support specifically adapted for the Congolese context. Our platform offers a suite of powerful, AI-driven tools to help users overcome local challenges and seize opportunities.",
+    "p2": "From an AI mentor that uses culturally relevant examples to a CV analyzer that understands the local job market, every feature is built to be practical and effective. Whether you are a student preparing for exams, a graduate seeking your first job, or a professional looking to advance your career, ElimuAcademia is your dedicated partner for success.",
+    "featuresTitle": "Our Core Features"
   }
 }

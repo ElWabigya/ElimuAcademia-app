@@ -7,7 +7,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from "@/components/ui/sidebar"
-import { BrainCircuit, Briefcase, FileScan, LayoutDashboard, Library, Mail, User } from "lucide-react"
+import { BrainCircuit, Briefcase, FileScan, Info, LayoutDashboard, Library, Mail } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 
@@ -22,6 +22,7 @@ export function MainNav() {
     { href: "/cover-letter-generator", label: t('coverLetterGen'), icon: Mail },
     { href: "/jobs", label: t('jobListings'), icon: Briefcase },
     { href: "/library", label: t('library'), icon: Library },
+    { href: "/about", label: t('about'), icon: Info },
   ]
 
   return (
