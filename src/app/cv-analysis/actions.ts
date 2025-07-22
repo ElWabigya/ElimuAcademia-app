@@ -5,11 +5,12 @@ import { z } from "zod";
 
 const cvSchema = z.object({
   cvDataUri: z.string().startsWith("data:application/pdf;base64,", "Only PDF files are accepted."),
+  sector: z.string().min(1, "Please select a sector."),
 });
 
 type State = {
   data?: { feedback: string };
-  error?: { _form?: string[] };
+  error?: any;
 };
 
 export async function getCvFeedback(prevState: State, formData: FormData): Promise<State> {
@@ -25,18 +26,22 @@ export async function getCvFeedback(prevState: State, formData: FormData): Promi
   const buffer = await file.arrayBuffer();
   const cvDataUri = `data:application/pdf;base64,${Buffer.from(buffer).toString('base64')}`;
   
-  const validation = cvSchema.safeParse({ cvDataUri });
+  const rawFormData = {
+    cvDataUri,
+    sector: formData.get("sector") as string,
+  };
+
+  const validation = cvSchema.safeParse(rawFormData);
 
   if (!validation.success) {
-    const fieldErrors = validation.error.flatten().fieldErrors;
-    const formError = fieldErrors.cvDataUri ? fieldErrors.cvDataUri[0] : "Invalid data provided.";
+    const formErrors = validation.error.flatten().fieldErrors;
     return {
-      error: { _form: [formError] },
+      error: formErrors,
     };
   }
 
   try {
-    const result = await analyzeCv({ cvDataUri: validation.data.cvDataUri });
+    const result = await analyzeCv({ cvDataUri: validation.data.cvDataUri, sector: validation.data.sector });
     return { data: result };
   } catch (e) {
     console.error(e);

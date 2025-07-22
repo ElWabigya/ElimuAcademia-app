@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { getCvFeedback } from "./actions";
 import { Loader2, Upload } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 type FeedbackState = {
   data?: { feedback: string };
@@ -20,6 +20,8 @@ export function CvForm() {
   const [state, formAction, isPending] = useActionState(getCvFeedback, initialState);
   const [fileName, setFileName] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  const [sector, setSector] = useState("");
+
 
   useEffect(() => {
     if (state.error?._form || state.data) {
@@ -41,20 +43,39 @@ export function CvForm() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <form ref={formRef} action={formAction}>
+        <input type="hidden" name="sector" value={sector} />
         <Card>
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Upload Your CV</CardTitle>
             <CardDescription>Submit your CV in PDF format for analysis.</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="cv">CV Document (PDF only)</Label>
               <Input id="cv" name="cv" type="file" accept="application/pdf" onChange={handleFileChange} required />
               {fileName && <p className="text-sm text-muted-foreground">Selected file: {fileName}</p>}
             </div>
+             <div className="grid gap-2">
+                <Label htmlFor="sector">Sector of Activity</Label>
+                 <Select onValueChange={setSector} required>
+                    <SelectTrigger id="sector">
+                        <SelectValue placeholder="Select your target sector..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="Technology">Technology</SelectItem>
+                        <SelectItem value="Mining">Mining</SelectItem>
+                        <SelectItem value="NGO/Humanitarian">NGO/Humanitarian</SelectItem>
+                        <SelectItem value="Finance/Banking">Finance/Banking</SelectItem>
+                        <SelectItem value="Healthcare">Healthcare</SelectItem>
+                        <SelectItem value="Telecommunications">Telecommunications</SelectItem>
+                        <SelectItem value="Other">Other</SelectItem>
+                    </SelectContent>
+                </Select>
+                 {state.error?.sector && <p className="text-sm font-medium text-destructive">{state.error.sector[0]}</p>}
+            </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" disabled={isPending} className="w-full">
+            <Button type="submit" disabled={isPending || !sector || !fileName} className="w-full">
               {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
               Analyze CV
             </Button>

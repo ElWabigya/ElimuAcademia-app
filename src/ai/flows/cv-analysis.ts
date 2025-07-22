@@ -10,6 +10,26 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { jobs } from '@/lib/data';
+
+const getAvailableJobs = ai.defineTool(
+    {
+        name: 'getAvailableJobs',
+        description: 'Returns a list of available jobs to help contextualize CV feedback.',
+        inputSchema: z.void(),
+        outputSchema: z.array(z.object({
+            title: z.string(),
+            company: z.string(),
+            location: z.string(),
+            description: z.string(),
+            skills: z.array(z.string()),
+        })),
+    },
+    async () => {
+        return jobs.map(({ id, ...rest }) => rest);
+    }
+);
+
 
 const AnalyzeCvInputSchema = z.object({
   cvDataUri: z
@@ -17,6 +37,7 @@ const AnalyzeCvInputSchema = z.object({
     .describe(
       "A CV, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
+    sector: z.string().describe("The sector of activity the user is interested in."),
 });
 export type AnalyzeCvInput = z.infer<typeof AnalyzeCvInputSchema>;
 
@@ -33,11 +54,16 @@ const prompt = ai.definePrompt({
   name: 'analyzeCvPrompt',
   input: {schema: AnalyzeCvInputSchema},
   output: {schema: AnalyzeCvOutputSchema},
+  tools: [getAvailableJobs],
   prompt: `You are an expert career counselor specializing in the Congolese job market.
 
-You will analyze the CV provided and provide actionable feedback tailored to the Congolese job market.
+You will analyze the provided CV. Your primary goal is to provide actionable feedback tailored to the user's target sector: {{{sector}}}.
 
-CV: {{media url=cvDataUri}}`,
+To make your feedback highly relevant, invoke the getAvailableJobs tool to get a list of current job openings. Analyze these job descriptions, paying close attention to the required skills and keywords for the specified sector.
+
+Then, compare the user's CV with these job requirements. Provide specific, constructive feedback on how the user can improve their CV to better align with these opportunities. Your feedback should be structured and easy to understand.
+
+CV for analysis: {{media url=cvDataUri}}`,
 });
 
 const analyzeCvFlow = ai.defineFlow(

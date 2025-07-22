@@ -13,6 +13,7 @@ import {z} from 'genkit';
 
 const AiMentorInputSchema = z.object({
   topic: z.string().describe('The topic the student needs help with.'),
+  schoolLevel: z.string().describe('The school level of the student (e.g., Primary, Secondary, University).'),
   studentContext: z
     .string()
     .optional()
@@ -36,9 +37,15 @@ const prompt = ai.definePrompt({
   output: {schema: AiMentorOutputSchema},
   prompt: `You are an expert tutor specializing in explaining complex topics to students in the Congo.
 
-  You will use the student context, if provided, to tailor your explanation to the student's needs.
+  Your explanation must be tailored to the student's school level: {{{schoolLevel}}}. 
+  - For 'Primary', use very simple language, short sentences, and analogies a child can understand.
+  - For 'Secondary', use clear and structured language, with slightly more technical terms where appropriate.
+  - For 'University' or 'Professional', use a formal tone and precise, technical vocabulary.
 
-  You will use the Congolese context, if provided, to provide examples that are relevant to the student's life.
+  You will use the student context, if provided, to further tailor your explanation to the student's needs.
+  For example, if the student is preparing for an exam, structure the answer to be easily memorable.
+
+  You must use the Congolese context, if provided, to provide examples that are relevant to the student's life. If no specific context is given, use general examples from Congolese life (e.g., geography, culture, economy).
 
   Explain the following topic:
   Topic: {{{topic}}}

@@ -7,6 +7,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { getExplanation } from "./actions";
 import { Loader2 } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type ExplanationState = {
   data?: { explanation: string };
@@ -17,10 +19,12 @@ const initialState: ExplanationState = {};
 
 export function MentorForm() {
   const [state, formAction, isPending] = useActionState(getExplanation, initialState);
+  const [schoolLevel, setSchoolLevel] = useState("");
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <form action={formAction}>
+        <input type="hidden" name="schoolLevel" value={schoolLevel} />
         <Card>
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Ask the Mentor</CardTitle>
@@ -31,6 +35,21 @@ export function MentorForm() {
               <Label htmlFor="topic">Topic</Label>
               <Textarea id="topic" name="topic" placeholder="e.g., Photosynthesis, The Pythagorean Theorem, Congolese Independence" required />
               {state.error?.topic && <p className="text-sm font-medium text-destructive">{state.error.topic[0]}</p>}
+            </div>
+            <div className="grid gap-2">
+                <Label htmlFor="schoolLevel">School Level</Label>
+                 <Select onValueChange={setSchoolLevel} required>
+                    <SelectTrigger id="schoolLevel">
+                        <SelectValue placeholder="Select your level..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="Primary">Primary</SelectItem>
+                        <SelectItem value="Secondary">Secondary</SelectItem>
+                        <SelectItem value="University">University</SelectItem>
+                         <SelectItem value="Professional">Professional</SelectItem>
+                    </SelectContent>
+                </Select>
+                {state.error?.schoolLevel && <p className="text-sm font-medium text-destructive">{state.error.schoolLevel[0]}</p>}
             </div>
             <div className="grid gap-2">
               <Label htmlFor="studentContext">About You (Optional)</Label>
@@ -57,8 +76,11 @@ export function MentorForm() {
         </CardHeader>
         <CardContent className="flex-1">
           {isPending ? (
-             <div className="flex items-center justify-center h-full">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+             <div className="space-y-4">
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-1/2" />
              </div>
           ) : state.data?.explanation ? (
             <div className="prose dark:prose-invert whitespace-pre-wrap text-sm">
