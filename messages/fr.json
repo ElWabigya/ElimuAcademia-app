@@ -1,0 +1,205 @@
+
+{
+  "AppLayout": {
+    "title": "ElimuKwetu Hub"
+  },
+  "MainNav": {
+    "dashboard": "Tableau de bord",
+    "aiMentor": "Mentor IA",
+    "cvAnalysis": "Analyse de CV",
+    "coverLetterGen": "Gén. Lettre Motiv.",
+    "jobListings": "Offres d'emploi",
+    "library": "Bibliothèque"
+  },
+  "ThemeToggle": {
+    "toggleTheme": "Changer de thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "Dashboard": {
+    "title": "Tableau de bord",
+    "description": "Bienvenue sur ElimuKwetu Hub. Voici vos outils.",
+    "features": {
+      "aiMentor": {
+        "title": "Mentor IA",
+        "description": "Obtenez de l'aide personnalisée sur n'importe quel sujet éducatif."
+      },
+      "cvAnalysis": {
+        "title": "Analyse de CV",
+        "description": "Recevez des conseils de l'IA pour améliorer votre CV."
+      },
+      "coverLetter": {
+        "title": "Générateur de Lettre de Motivation",
+        "description": "Créez des lettres de motivation percutantes adaptées aux offres."
+      },
+      "jobListings": {
+        "title": "Offres d'emploi",
+        "description": "Parcourez les opportunités pour trouver votre prochaine carrière."
+      },
+      "library": {
+        "title": "Bibliothèque de ressources",
+        "description": "Accédez à une riche bibliothèque de guides et de matériaux éducatifs."
+      }
+    }
+  },
+  "AiMentor": {
+    "title": "Mentor IA",
+    "description": "Besoin d'aide sur un sujet ? Notre tuteur IA peut vous l'expliquer avec des exemples pertinents.",
+    "form": {
+      "cardTitle": "Demandez au Mentor",
+      "cardDescription": "Décrivez ce que vous voulez apprendre.",
+      "topic": {
+        "label": "Sujet",
+        "placeholder": "Ex: Photosynthèse, Théorème de Pythagore, Indépendance du Congo"
+      },
+      "schoolLevel": {
+        "label": "Niveau scolaire",
+        "placeholder": "Sélectionnez votre niveau...",
+        "primary": "Primaire",
+        "secondary": "Secondaire",
+        "university": "Université",
+        "professional": "Professionnel"
+      },
+      "studentContext": {
+        "label": "À propos de vous (Optionnel)",
+        "placeholder": "Ex: Je suis un lycéen qui prépare ses examens."
+      },
+      "congoContext": {
+        "label": "Contexte local (Optionnel)",
+        "placeholder": "Ex: Utilisez des exemples sur l'agriculture dans la région du Kivu."
+      },
+      "submitButton": "Obtenir l'explication",
+      "explanationCardTitle": "Explication",
+      "explanationCardDescription": "L'explication du Mentor IA apparaîtra ici.",
+      "waitingForExplanation": "Votre explication est en attente."
+    }
+  },
+  "CvAnalysis": {
+    "title": "Analyse de CV",
+    "description": "Téléchargez votre CV pour recevoir des conseils concrets de notre conseiller carrière IA.",
+    "form": {
+      "cardTitle": "Téléchargez votre CV",
+      "cardDescription": "Soumettez votre CV au format PDF pour analyse.",
+      "cvDocument": {
+        "label": "Document CV (PDF uniquement)"
+      },
+      "selectedFile": "Fichier sélectionné",
+      "sector": {
+        "label": "Secteur d'activité",
+        "placeholder": "Sélectionnez votre secteur cible...",
+        "technology": "Technologie",
+        "mining": "Mines",
+        "ngo": "ONG/Humanitaire",
+        "finance": "Finance/Banque",
+        "healthcare": "Santé",
+        "telecom": "Télécommunications",
+        "other": "Autre"
+      },
+      "submitButton": "Analyser le CV",
+      "feedbackCardTitle": "Conseils",
+      "feedbackCardDescription": "Des conseils exploitables pour votre CV apparaîtront ici.",
+      "waitingForFeedback": "Vos conseils sont en attente."
+    }
+  },
+  "CoverLetterGenerator": {
+    "title": "Générateur de Lettre de Motivation",
+    "description": "Créez une lettre de motivation convaincante et adaptée à un emploi spécifique.",
+    "form": {
+      "cardTitle": "Détails du poste et de vos compétences",
+      "cardDescription": "Fournissez les informations nécessaires pour générer votre lettre.",
+      "userName": {
+        "label": "Votre Nom"
+      },
+      "companyName": {
+        "label": "Nom de l'entreprise",
+        "placeholder": "Ex: CongoTech Solutions"
+      },
+      "userSkills": {
+        "label": "Vos compétences (séparées par des virgules)"
+      },
+      "jobDescription": {
+        "label": "Description du poste",
+        "placeholder": "Collez la description complète du poste ici..."
+      },
+      "submitButton": "Générer la lettre de motivation",
+      "generatedLetterCardTitle": "Lettre de motivation générée",
+      "generatedLetterCardDescription": "Votre lettre de motivation personnalisée apparaîtra ici.",
+      "waitingForLetter": "Votre lettre de motivation est en attente."
+    }
+  },
+  "Jobs": {
+    "title": "Offres d'emploi",
+    "description": "Trouvez votre prochaine opportunité de carrière.",
+    "externalResources": {
+      "title": "Ressources d'emploi externes",
+      "emploiRdc": "Emploi en RDC",
+      "onem": "Office National de l'Emploi (ONEM)"
+    },
+    "list": {
+      "searchPlaceholder": "Rechercher par titre, entreprise ou compétence...",
+      "allLocations": "Tous les lieux",
+      "viewDetails": "Voir les détails",
+      "noJobsFound": "Aucune offre d'emploi ne correspond à vos critères."
+    }
+  },
+  "Library": {
+    "title": "Bibliothèque de ressources",
+    "description": "Accédez à des guides, des résumés et du matériel pédagogique.",
+    "visitResource": "Visiter la ressource",
+    "categories": {
+      "business": "Affaires",
+      "language": "Langue",
+      "technology": "Technologie",
+      "career": "Carrière",
+      "biology": "Biologie",
+      "geology": "Géologie",
+      "health": "Santé",
+      "agriculture": "Agriculture",
+      "ecology": "Écologie",
+      "physics": "Physique"
+    },
+    "resources": {
+      "lib1": {
+        "title": "Bases de l'entrepreneuriat",
+        "description": "Un guide complet sur la création et la gestion d'une petite entreprise dans le paysage économique congolais."
+      },
+      "lib2": {
+        "title": "Grammaire française avancée",
+        "description": "Perfectionnez votre français avec ce guide couvrant les règles de grammaire complexes et l'écriture professionnelle."
+      },
+      "lib3": {
+        "title": "Introduction à la programmation Python",
+        "description": "Une ressource pour débutants pour commencer votre parcours en programmation avec Python."
+      },
+      "lib4": {
+        "title": "Rédaction de CV et techniques d'entretien",
+        "description": "Conseils et astuces pour créer un CV gagnant et exceller dans les entretiens d'embauche."
+      },
+      "sci1": {
+        "title": "Flore du bassin du Congo",
+        "description": "Une introduction à la diversité végétale de la forêt tropicale du Congo, y compris les espèces communes et rares."
+      },
+      "sci2": {
+        "title": "Géologie et exploitation minière congolaises",
+        "description": "Explorez la composition géologique de la RDC et la science derrière ses vastes ressources minérales."
+      },
+      "sci3": {
+        "title": "Santé publique en Afrique centrale",
+        "description": "Une étude sur les défis de santé courants et les pratiques de médecine préventive pertinentes pour la région."
+      },
+      "sci4": {
+        "title": "Fondamentaux de l'agriculture tropicale",
+        "description": "Un guide des pratiques agricoles durables pour les principales cultures congolaises comme le manioc, le maïs et les plantains."
+      },
+      "sci5": {
+        "title": "L'écosystème du fleuve Congo",
+        "description": "Découvrez l'hydrologie, la vie aquatique et l'importance environnementale du fleuve Congo."
+      },
+      "sci6": {
+        "title": "Introduction aux énergies renouvelables",
+        "description": "Découvrez le potentiel de l'énergie solaire, hydraulique et de la biomasse en RDC."
+      }
+    }
+  }
+}

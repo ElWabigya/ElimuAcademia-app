@@ -1,0 +1,205 @@
+
+{
+  "AppLayout": {
+    "title": "ElimuKwetu Hub"
+  },
+  "MainNav": {
+    "dashboard": "Dashboard",
+    "aiMentor": "AI Mentor",
+    "cvAnalysis": "CV Analysis",
+    "coverLetterGen": "Cover Letter Gen",
+    "jobListings": "Job Listings",
+    "library": "Library"
+  },
+  "ThemeToggle": {
+    "toggleTheme": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "description": "Welcome to ElimuKwetu Hub. Here are your tools.",
+    "features": {
+      "aiMentor": {
+        "title": "AI Mentor",
+        "description": "Get personalized help on any educational topic."
+      },
+      "cvAnalysis": {
+        "title": "CV Analysis",
+        "description": "Receive AI-driven feedback to improve your CV."
+      },
+      "coverLetter": {
+        "title": "Cover Letter Generator",
+        "description": "Create compelling cover letters tailored to job descriptions."
+      },
+      "jobListings": {
+        "title": "Job Listings",
+        "description": "Browse job opportunities to find your next career move."
+      },
+      "library": {
+        "title": "Resource Library",
+        "description": "Access a rich library of educational guides and materials."
+      }
+    }
+  },
+  "AiMentor": {
+    "title": "AI Mentor",
+    "description": "Need help with a topic? Our AI tutor can explain it using examples relevant to you.",
+    "form": {
+      "cardTitle": "Ask the Mentor",
+      "cardDescription": "Describe what you want to learn about.",
+      "topic": {
+        "label": "Topic",
+        "placeholder": "e.g., Photosynthesis, The Pythagorean Theorem, Congolese Independence"
+      },
+      "schoolLevel": {
+        "label": "School Level",
+        "placeholder": "Select your level...",
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "university": "University",
+        "professional": "Professional"
+      },
+      "studentContext": {
+        "label": "About You (Optional)",
+        "placeholder": "e.g., I'm a high school student preparing for exams."
+      },
+      "congoContext": {
+        "label": "Local Context (Optional)",
+        "placeholder": "e.g., Use examples about farming in the Kivu region."
+      },
+      "submitButton": "Get Explanation",
+      "explanationCardTitle": "Explanation",
+      "explanationCardDescription": "The AI Mentor's explanation will appear here.",
+      "waitingForExplanation": "Your explanation is waiting."
+    }
+  },
+  "CvAnalysis": {
+    "title": "CV Analysis",
+    "description": "Upload your CV to get actionable feedback from our AI career advisor.",
+    "form": {
+      "cardTitle": "Upload Your CV",
+      "cardDescription": "Submit your CV in PDF format for analysis.",
+      "cvDocument": {
+        "label": "CV Document (PDF only)"
+      },
+      "selectedFile": "Selected file",
+      "sector": {
+        "label": "Sector of Activity",
+        "placeholder": "Select your target sector...",
+        "technology": "Technology",
+        "mining": "Mining",
+        "ngo": "NGO/Humanitarian",
+        "finance": "Finance/Banking",
+        "healthcare": "Healthcare",
+        "telecom": "Telecommunications",
+        "other": "Other"
+      },
+      "submitButton": "Analyze CV",
+      "feedbackCardTitle": "Feedback",
+      "feedbackCardDescription": "Actionable feedback on your CV will appear here.",
+      "waitingForFeedback": "Your feedback is waiting."
+    }
+  },
+  "CoverLetterGenerator": {
+    "title": "Cover Letter Generator",
+    "description": "Create a compelling cover letter tailored to a specific job.",
+    "form": {
+      "cardTitle": "Job & Skill Details",
+      "cardDescription": "Provide the necessary information to generate your cover letter.",
+      "userName": {
+        "label": "Your Name"
+      },
+      "companyName": {
+        "label": "Company Name",
+        "placeholder": "e.g., CongoTech Solutions"
+      },
+      "userSkills": {
+        "label": "Your Skills (comma-separated)"
+      },
+      "jobDescription": {
+        "label": "Job Description",
+        "placeholder": "Paste the full job description here..."
+      },
+      "submitButton": "Generate Cover Letter",
+      "generatedLetterCardTitle": "Generated Cover Letter",
+      "generatedLetterCardDescription": "Your tailored cover letter will appear here.",
+      "waitingForLetter": "Your cover letter is waiting."
+    }
+  },
+  "Jobs": {
+    "title": "Job Listings",
+    "description": "Find your next career opportunity.",
+    "externalResources": {
+      "title": "External Job Resources",
+      "emploiRdc": "Emploi en RDC",
+      "onem": "Office National de l'Emploi (ONEM)"
+    },
+    "list": {
+      "searchPlaceholder": "Search by title, company, or skill...",
+      "allLocations": "All Locations",
+      "viewDetails": "View Details",
+      "noJobsFound": "No jobs found matching your criteria."
+    }
+  },
+  "Library": {
+    "title": "Resource Library",
+    "description": "Access guides, summaries, and educational materials.",
+    "visitResource": "Visit Resource",
+    "categories": {
+      "business": "Business",
+      "language": "Language",
+      "technology": "Technology",
+      "career": "Career",
+      "biology": "Biology",
+      "geology": "Geology",
+      "health": "Health",
+      "agriculture": "Agriculture",
+      "ecology": "Ecology",
+      "physics": "Physics"
+    },
+    "resources": {
+      "lib1": {
+        "title": "Basics of Entrepreneurship",
+        "description": "A comprehensive guide on starting and running a small business in the Congolese economic landscape."
+      },
+      "lib2": {
+        "title": "Advanced French Grammar",
+        "description": "Perfect your French with this guide covering complex grammar rules and professional writing."
+      },
+      "lib3": {
+        "title": "Introduction to Python Programming",
+        "description": "A beginner-friendly resource to start your journey in programming with Python."
+      },
+      "lib4": {
+        "title": "CV Writing and Interview Skills",
+        "description": "Tips and tricks to create a winning CV and excel in job interviews."
+      },
+      "sci1": {
+        "title": "Flora of the Congo Basin",
+        "description": "An introduction to the diverse plant life in the Congo rainforest, including common and rare species."
+      },
+      "sci2": {
+        "title": "Congolese Geology and Mining",
+        "description": "Explore the geological makeup of the DRC and the science behind its vast mineral resources."
+      },
+      "sci3": {
+        "title": "Public Health in Central Africa",
+        "description": "A study on common health challenges and preventive medicine practices relevant to the region."
+      },
+      "sci4": {
+        "title": "Fundamentals of Tropical Agriculture",
+        "description": "A guide to sustainable farming practices for key Congolese crops like cassava, maize, and plantains."
+      },
+      "sci5": {
+        "title": "The Congo River Ecosystem",
+        "description": "Learn about the hydrology, aquatic life, and environmental importance of the Congo River."
+      },
+      "sci6": {
+        "title": "Introduction to Renewable Energy",
+        "description": "Discover the potential for solar, hydro, and biomass energy in the DRC."
+      }
+    }
+  }
+}

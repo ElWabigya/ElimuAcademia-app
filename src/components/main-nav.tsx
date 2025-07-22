@@ -1,7 +1,6 @@
 "use client"
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, Link } from "@/navigation"
 import {
   SidebarContent,
   SidebarMenu,
@@ -9,18 +8,21 @@ import {
   SidebarMenuButton,
 } from "@/components/ui/sidebar"
 import { BrainCircuit, Briefcase, FileScan, LayoutDashboard, Library, Mail, User } from "lucide-react"
+import { useTranslations } from "next-intl"
 
-const links = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/ai-mentor", label: "AI Mentor", icon: BrainCircuit },
-  { href: "/cv-analysis", label: "CV Analysis", icon: FileScan },
-  { href: "/cover-letter-generator", label: "Cover Letter Gen", icon: Mail },
-  { href: "/jobs", label: "Job Listings", icon: Briefcase },
-  { href: "/library", label: "Library", icon: Library },
-]
 
 export function MainNav() {
   const pathname = usePathname()
+  const t = useTranslations('MainNav');
+
+  const links = [
+    { href: "/dashboard", label: t('dashboard'), icon: LayoutDashboard },
+    { href: "/ai-mentor", label: t('aiMentor'), icon: BrainCircuit },
+    { href: "/cv-analysis", label: t('cvAnalysis'), icon: FileScan },
+    { href: "/cover-letter-generator", label: t('coverLetterGen'), icon: Mail },
+    { href: "/jobs", label: t('jobListings'), icon: Briefcase },
+    { href: "/library", label: t('library'), icon: Library },
+  ]
 
   return (
     <SidebarContent>

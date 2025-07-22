@@ -2,14 +2,15 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { AuthProvider } from '@/hooks/use-auth';
 import { AppLayout } from './app-layout';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages } from 'next-intl/server';
+import { ThemeProvider } from '@/components/theme-provider';
 
 const APP_NAME = "ElimuKwetu Hub";
 const APP_DEFAULT_TITLE = "ElimuKwetu Hub";
 const APP_TITLE_TEMPLATE = "%s - ElimuKwetu Hub";
 const APP_DESCRIPTION = "Personalized education and career support for Congo.";
-
 
 export const metadata: Metadata = {
   applicationName: APP_NAME,
@@ -31,18 +32,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#FFFFFF",
+  colorScheme: 'dark light',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
+  params: { locale },
 }: Readonly<{
   children: React.ReactNode;
+  params: { locale: string };
 }>) {
-  // Passing null as we are not enforcing authentication
-  const session = null;
-  
+  const messages = await getMessages();
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://gstatic.com" crossOrigin="anonymous" />
@@ -50,12 +53,19 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
       </head>
       <body className={cn('font-body antialiased', 'min-h-screen bg-background')}>
-         <AuthProvider session={session}>
+        <NextIntlClientProvider messages={messages}>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
             <AppLayout>
               {children}
             </AppLayout>
-        </AuthProvider>
-        <Toaster />
+            <Toaster />
+          </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
