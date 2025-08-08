@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { createCoverLetter } from "./actions";
+import { createCoverLetter } from "@/app/cover-letter-generator/actions";
 import { Loader2 } from "lucide-react";
 import { userProfile } from "@/lib/data";
 import { useTranslations } from 'next-intl';
