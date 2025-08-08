@@ -6,6 +6,7 @@ export default getRequestConfig(async ({locale}) => {
   if (locale !== 'en' && locale !== 'fr') notFound();
  
   return {
+    locale,
     messages: (await import(`../messages/${locale}.json`)).default
   };
 });
